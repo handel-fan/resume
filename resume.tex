@@ -50,7 +50,7 @@
 }
 \newenvironment{resumeBullets}{%
   \begin{itemize}[leftmargin=0.18in, itemsep=2pt, topsep=2pt, parsep=0pt, partopsep=0pt]
-  \small
+    \small
 }{\end{itemize}\vspace{2pt}}
 
 \begin{document}
@@ -65,6 +65,8 @@
 	\href{https://github.com/handel-fan}{github.com/handel-fan}
 	\enspace $\vert$ \enspace
 	\href{https://www.linkedin.com/in/jeganulaganathan/}{linkedin.com/in/jeganulaganathan}
+	\enspace $\vert$ \enspace
+	U.S. Citizen
 
 \end{center}
 \vspace{-4pt}
@@ -91,24 +93,28 @@
 {B.S. Computational and Applied Mathematics}{}
 
 \section{Research and Compiler Projects}
-\resumeProjectHeading{Master's Thesis: Lean to MLIR Tensor Compiler \textnormal{\emph{(in progress)}}}{\textit{September 2026--Present}}
-\begin{resumeBullets}
-	\item Developing a custom Lean compiler pass to identify annotated tensor operations,
-	extract their declarations and type information, and generate equivalent MLIR
-	code.
-	\item Analyzing Lean compiler representations (\texttt{Expr}, \texttt{IR},
-	\texttt{LCNF}) to decide on which representation to lower to MLIR. Evaluating
-	which Lean language features to support.
-\end{resumeBullets}
 
-\resumeProjectHeading{Haskell Project: Python AST Traversal and Translation}{}
-\begin{resumeBullets}
-	\item Project that used a Python parser to generate an AST, then implemented Haskell
-	AST transformations to convert it into a custom AST.
-	\item Designed the custom AST to represent a small subset of Python and support
-	eventual translation into MLIR using a library called \texttt{mlir-hs}.
-\end{resumeBullets}
+\noindent
 
+\begin{tabularx}{\textwidth}{@{}Xr@{}}
+	\textbf{Master's Thesis: Lean to PyTorch Compiler with StableHLO Backend}
+	                            & \small\textit{September 2026--Present} \\
+	\textit{\small In progress} &
+\end{tabularx}\vspace{0pt}
+
+\begin{resumeBullets}
+	\item Developing a custom Lean compiler pass to identify annotated tensor operations
+	and extract their declarations and type information from Lean LCNF (IR) for
+	Pytorch code generation.
+	\item Evaluated different compilation targets. Initially chose to compile directly to
+	StableHLO rather than Linalg for easier translation of tensor operations.
+	Settled on Python for its expressibility and support for more Lean language
+	features, using existing tooling to lower PyTorch operations to StableHLO.
+	\item Investigating how to preserve functional programming semantics when lowering
+	Lean to Python, including recursion, currying, and the transformation of
+	tail-recursive functions into iterative execution.
+
+\end{resumeBullets}
 \resumeProjectHeading{Toy Programming Language Interpreter in C++}{}
 \begin{resumeBullets}
 	\item Implementing an interpreter in C++ for a toy language to explore lexing,
@@ -125,7 +131,7 @@
 \begin{resumeBullets}
 	\item Independently led a tech debt elimination initiative, coordinating engineers,
 	maintaining technical documentation, and advocating for the migration from an
-	unsupported PHP framework to C\#/.NET services.
+	unsupported, unsecure PHP framework to C\#/.NET services.
 	\item Developed C\# ASP.NET Core backend services, worked with Hot Chocolate GraphQL
 	schemas, and contributed to React frontend features while collaborating with
 	staff engineers.
@@ -145,9 +151,10 @@
 
 \section{Technical Skills}
  {\small
-  \textbf{Programming:} C++, Python, Haskell, Lean 4, Fish, C\#\\[1pt]
-  \textbf{Compiler Engineering:} MLIR, Parsing, AST Design and Transformation\\[2pt]
-  \textbf{Software and systems:} Linux, Git, Docker
+  \textbf{Languages:} C++, Python, Haskell, Lean 4, Fish, C\#\\[1pt]
+  \textbf{Compilers:} Compiler Architecture, MLIR, StableHLO, AST and IR Transformation,
+  Compiler Passes\\[1pt]
+  \textbf{Tools and Systems:} Linux, Git, Docker
  }
 
 \end{document}
