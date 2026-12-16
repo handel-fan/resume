@@ -103,17 +103,26 @@
 \end{tabularx}\vspace{0pt}
 
 \begin{resumeBullets}
-	\item Developing a Lean compiler pass to identify annotated tensor operations and
-	extract their declarations and type information from Lean LCNF (IR) for PyTorch
-	code generation.
-	\item Evaluated different compilation targets. Initially chose to compile directly to
-	StableHLO rather than Linalg for easier translation of tensor operations.
-	Settled on Python for its expressibility and support for more Lean language
-	features, using existing tooling to lower the emitted PyTorch operations to
-	StableHLO.
-	\item Investigating how to preserve functional programming semantics when lowering
-	Lean to Python, including recursion, currying, and the transformation of
-	tail-recursive functions into iterative execution.
+	\item Developing a compiler to enable efficient GPU execution of formally verifiable
+	tensor programs written in Lean, using PyTorch and StableHLO as compilation
+	targets.
+
+	\item Implemented a custom compiler pass for Lean that traverses its intermediate
+	representation (LCNF), identifies annotated tensor operations, and extracts
+	function declarations and type information, then emits Pytorch.
+
+	\item Evaluated different downstream MLIR dialects as compilation targets based on
+	the availability of compiler tools that could lower Python language features
+	useful for translating Lean's functional programming constructs. Selected
+	StableHLO and validated the compilation path from PyTorch through StableHLO to
+	GPU machine code by executing example Python programs. These experiments were
+	conducted to verify the capabilities of the downstream compiler tooling in
+	preparation for completing the transpiler.
+
+	\item Investigating trampoline-based translation as an initial approach to supporting
+	recursive Lean programs, with subsequent work focused on reducing execution
+	overhead and benchmarking generated programs against existing execution
+	approaches.
 
 \end{resumeBullets}
 \resumeProjectHeading{Toy Programming Language Interpreter in C++}{}
