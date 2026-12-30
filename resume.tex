@@ -35,7 +35,7 @@
 \urlstyle{same}
 
 \titleformat{\section}{\scshape\raggedright\large}{}{0em}{}[\titlerule]
-\titlespacing*{\section}{0pt}{10pt}{5pt}
+\titlespacing*{\section}{0pt}{6pt}{5pt}
 
 \newcommand{\resumeSubheading}[4]{%
   \begin{tabular*}{\textwidth}[t]{@{}l@{\extracolsep{\fill}}r@{}}
@@ -97,7 +97,7 @@
 \noindent
 
 \begin{tabularx}{\textwidth}{@{}Xr@{}}
-	\textbf{Master's Thesis: Lean to PyTorch Compiler with StableHLO Backend}
+	\textbf{Master's Thesis: Lean to PyTorch Transpiler with StableHLO Backend}
 	                            & \small\textit{September 2026--Present} \\
 	\textit{\small In progress} &
 \end{tabularx}\vspace{0pt}
@@ -108,21 +108,18 @@
 	targets.
 
 	\item Implemented a custom compiler pass for Lean that traverses its intermediate
-	representation (LCNF), identifies annotated tensor operations, and extracts
-	function declarations and type information, then emits Pytorch.
+	representation (LCNF), identifies annotated tensor operations, then emits
+	PyTorch.
 
-	\item Evaluated different downstream MLIR dialects as compilation targets based on
-	the availability of compiler tools that could lower Python language features
-	useful for translating Lean's functional programming constructs. Selected
-	StableHLO and validated the compilation path from PyTorch through StableHLO to
-	GPU machine code by executing example Python programs. These experiments were
-	conducted to verify the capabilities of the downstream compiler tooling in
-	preparation for completing the transpiler.
+	\item Identified Python language features needed to translate Lean's functional
+	programming constructs into Python. Evaluated downstream MLIR dialects,
+	selected StableHLO, and compiled and executed representative PyTorch programs
+	on a GPU to test support for those features.
 
-	\item Investigating trampoline-based translation as an initial approach to supporting
-	recursive Lean programs, with subsequent work focused on reducing execution
-	overhead and benchmarking generated programs against existing execution
-	approaches.
+	\item Investigating translation using trampolines as an initial approach to
+	supporting recursive Lean programs. Subsequent work focuses on benchmarking
+	generated programs against existing execution approaches in Lean: direct
+	compilation to C.
 
 \end{resumeBullets}
 \resumeProjectHeading{Toy Programming Language Interpreter in C++}{}
@@ -154,7 +151,7 @@
 \resumeSubheading{Aspen Technology}{Bedford, MA}{Software Developer (previously Software Developer I)}{May 2018--Aug 2022}
 \begin{resumeBullets}
 	\item Independently diagnosed and resolved defects working on multiple production C\#
-	desktop applications, reproducing customer reported issues, tracing root
+	desktop applications, reproducing issues reported by customers, tracing root
 	causes, and implementing fixes.
 	\item Progressed from Software Developer I to Software Developer in July 2021.
 \end{resumeBullets}
